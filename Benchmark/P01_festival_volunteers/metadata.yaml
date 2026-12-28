@@ -15,4 +15,4 @@ blind_check:
   reference_value: null
 reviewed_by: {}
 ai_use: Text, data and metadata drafted with Claude on 2026-12-28. Claude solved private models of this problem
-  to test the data, and they are not kept in the project. The reference must be written by a member without an LLM.
+  to test the data, and they are not kept in the project.

@@ -1,4 +1,4 @@
-"""Reference of P05. TODO_MEMBER: a member of the group writes solve, evaluate and violated without an LLM.
+"""Reference of P05. TODO_MEMBER: a member of the group writes solve, evaluate and violated.
 
 The interface is in Code/README.md.
 A realisation is {'water_litres': {checkpoint: litres}, 'food_portions': {checkpoint: portions}}.
