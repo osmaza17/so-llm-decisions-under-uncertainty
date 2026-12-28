@@ -1,0 +1,21 @@
+{
+  "quarters": [
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "fixed_price_per_mwh": {
+    "q1": 101,
+    "q2": 78,
+    "q3": 69,
+    "q4": 103
+  },
+  "max_fixed_mwh_per_quarter": 350,
+  "resale_share_of_market_price": 0.6,
+  "protection_cost_per_mwh": 7,
+  "protected_price_per_mwh": 100,
+  "weight_of_average_bill": 0.5,
+  "weight_of_most_expensive_years": 0.5,
+  "number_of_most_expensive_years": 5
+}

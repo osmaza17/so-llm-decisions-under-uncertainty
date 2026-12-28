@@ -1,0 +1,17 @@
+{
+  "beds_per_chalet": 8,
+  "chalet_price_october": 1480,
+  "max_chalets_october": 40,
+  "seats_per_coach": 50,
+  "coach_price_october": 2900,
+  "max_coaches_october": 7,
+  "refund_share_chalet": 0.35,
+  "refund_share_coach": 0.25,
+  "chalet_price_december": 1990,
+  "max_extra_chalets": 5,
+  "coach_price_december": 4100,
+  "max_extra_coaches": 1,
+  "price_per_student": 430,
+  "lift_pass_cost": 120,
+  "gift_card_per_refused_student": 30
+}

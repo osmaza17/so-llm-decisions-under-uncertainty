@@ -1,0 +1,22 @@
+{
+  "halls": {
+    "Atrium": {
+      "capacity": 250,
+      "cost": 6500
+    },
+    "Pavilion": {
+      "capacity": 400,
+      "cost": 10500
+    },
+    "Chateau": {
+      "capacity": 600,
+      "cost": 17000
+    }
+  },
+  "band_cost": 5000,
+  "ticket_price": 72,
+  "dinner_cost_november": 34,
+  "dinner_cost_same_evening": 52,
+  "number_of_worst_evenings": 4,
+  "share_of_the_distance_subtracted": 0.6
+}

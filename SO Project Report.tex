@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Cambria}[BoldFont={Cambria Bold},ItalicFont={Cambria Italic},BoldItalicFont={Cambria Bold Italic}]
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage[english]{babel}
+\usepackage{amsmath,microtype,xcolor,booktabs,tabularx,array,float,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[font=small,skip=4pt]{caption}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\emergencystretch=2em
+\setlist{itemsep=1pt,topsep=1pt,parsep=1pt}
+\definecolor{importante}{HTML}{C00000}
+\definecolor{azul}{HTML}{1F4E79}
+\newcommand{\imp}[1]{\textcolor{importante}{#1}}
+\renewcommand{\arraystretch}{1.12}
+\titlespacing*{\section}{0pt}{1.1em}{0.35em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{recuadro}[1]{enhanced,arc=3mm,boxrule=0.6pt,colframe=azul!55,colback=azul!4,colbacktitle=azul!12,coltitle=azul,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=4pt,bottom=4pt,before upper={\setlength{\parskip}{0.4em}}}
+\newtcolorbox{falta}{enhanced,arc=3mm,boxrule=0.6pt,colframe=importante!60,colback=white,colbacktitle=importante!10,coltitle=importante,fonttitle=\bfseries,title={Not done yet},left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tikzset{paso/.style={draw=azul!70,rounded corners=2pt,fill=azul!6,align=center,font=\footnotesize,inner sep=4pt,minimum height=1.05cm},
+  flecha/.style={-{Stealth[length=5pt]},azul!80!black}}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vskip 0.4em{\@author\par}\vskip 0.2em{\small\@date\par}\end{center}\vskip 0.2em}
+\makeatother
+\title{Can LLMs model decisions under uncertainty?}
+\author{Óscar Martínez Zamora, Mohammed Yassine Bihi and Pierre Simon}
+\date{SO mini-challenge, CentraleSupélec, 2026-2027. Working version of 28 December 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{recuadro}{State of this document}
+This report explains how the project works, and it grows into the report that we deliver. The design, the ten problem texts and the scripts exist. \imp{There is no result yet: no reference is written, and no LLM has been asked.} A red box marks each part that is missing.
+\end{recuadro}
+
+\section{The question}\label{s:question}
+A manager describes a decision in plain words. Some facts are not known when the decision is taken, such as the demand of next week. We ask if a large language model (LLM) turns that description into the right optimization model.
+
+Published tests mostly use problems without uncertainty. The brief of the course asks for the harder case: decisions that can be corrected later, promises that must hold most of the time, and rules about very bad outcomes.
+
+The project has three parts. We write ten problems, each with a verified reference model. We give the problems to three LLMs. We then measure and classify their errors. A bonus part builds an agent that repairs those errors.
+
+\section{One example, from the story to the number}\label{s:example}
+GreenCrate, the example of the brief, shows every idea that the project needs.
+
+\textbf{The story.} On Monday, GreenCrate orders trays at 2.10 euros per box. The demand of Saturday will be 400, 550 or 700 boxes, with probabilities 0.3, 0.5 and 0.2. Each box sells at 6 euros. On Friday the demand is known. GreenCrate then buys the missing boxes at 4.80 euros, or sells the extra ones to a restaurant at 0.60 euros.
+
+\textbf{The model.} The brief prints this reference. Let $x$ be the trays ordered on Monday. For each case $s$, with demand $d_s$ and probability $p_s$, let $y_s$ be the boxes bought on Friday and $z_s$ the boxes sold to the restaurant:
+\[
+\max\; -2.10\,x+\sum_s p_s\,(6\,d_s-4.80\,y_s+0.60\,z_s)\qquad\text{s.t. } x+y_s-z_s=d_s,\quad x,y_s,z_s\ge 0 .
+\]
+The order $x$ has no index $s$, because nobody knows the demand on Monday. The corrections $y_s$ and $z_s$ have one, because they are decided on Friday. This difference is what an LLM must discover from the story. A correction taken after the uncertainty is known is called \emph{recourse}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Trays ordered & Demand 400 & Demand 550 & Demand 700 & Average profit\\
+\midrule
+550, the best order & 1335.00 & 2145.00 & 2325.00 & 1938.00\\
+535, the average demand & 1357.50 & 2104.50 & 2284.50 & 1916.40\\
+\bottomrule
+\end{tabular}
+\caption{The profit in euros of two orders. The last column weighs the three cases with their probabilities.}\label{t:orders}
+\end{table}
+
+\textbf{Three numbers check the model.} RP is the average profit of the best order, 1938.00. EEV is the average profit when we order the average demand, 1916.40. WS is the average profit if we knew the demand on Monday, 2086.50. A plan based on the average cannot beat the best plan, and the best plan cannot beat perfect information. When we maximise, the order is therefore EEV $\le$ RP $\le$ WS. When we minimise, it is reversed.
+
+Two differences follow. The value of the stochastic solution (VSS) is $1938.00-1916.40=21.60$, what we gain with the full distribution. The expected value of perfect information (EVPI) is $2086.50-1938.00=148.50$, the most that a perfect forecast is worth.
+
+\section{The benchmark}\label{s:benchmark}
+A problem card is a folder with the story, the data, the reference model, its code, its results and its metadata. The LLM sees only the story, the data and the names of the values that it must return. The class of the problem and its traps stay in the metadata.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}lL{4.2cm}L{2.7cm}Y@{}}
+\toprule
+ & Story & Class & What the manager asks\\
+\midrule
+P01 & Festival volunteers & Two-stage & How many volunteers to sign up for each post\\
+P02 & Furniture for new students & Two-stage & How many beds, desks, chairs and trucks to order\\
+P03 & Ski trip bookings & Two-stage & How many chalets and coaches to reserve\\
+P04 & Night shuttles & Chance constraint & Which vehicles to put in the contract of each line\\
+P05 & Race checkpoints & Chance constraint & What to send to each checkpoint\\
+P06 & Gala budget & Risk-averse & Which hall, a band or not, and how many dinners\\
+P07 & Residence electricity & Risk-averse & How much of each contract in each quarter\\
+P08 & Excursion seats & Static & How many places to sell to each group\\
+P09 & Concert ticket waves & Multistage & The price and the tickets of the first wave\\
+P10 & Exam rooms & Robust & Which exam goes in each room, and how many tables to hire\\
+\bottomrule
+\end{tabularx}
+\caption{The ten problems. The brief asks for at least 3 two-stage problems, 2 with chance constraints, 2 risk-averse and 3 free ones.}\label{t:problems}
+\end{table}
+
+\textbf{The origin.} We invented the situations and the data of nine problems. P08 adapts overbooking, which many textbooks treat. The brief accepts at most three adapted examples, because an LLM may remember them. The results are reported apart by origin.
+
+\textbf{The language.} No story says ``two-stage'', ``recourse'', ``scenario'' or ``chance constraint'', and a script checks it. Each story has between 270 and 360 words. The brief asks for 150 to 500.
+
+\textbf{The test of the data.} Calculations made with AI confirmed that every problem has a solution, and that its difficulty has an effect on the answer. We corrected several problems after them. The declaration of the use of AI, at the end, includes them.
+
+\begin{falta}
+The ten reference models. Each one is written by a member, without an LLM, because the brief says: ``if an LLM writes your reference, you are testing the LLM against itself''. The author of each card is still to be assigned.
+\end{falta}
+
+\section{How we know that a reference is right}\label{s:verify}
+A wrong reference makes every score of its problem wrong. Three filters protect us.
+
+\textbf{First, a script.} \texttt{check\_reference.py} solves the reference and applies the checks of its class:
+\begin{itemize}
+\item \textbf{The order of WS, RP and EEV}, for P01, P02, P03, P06 and P07. In the last two, the script first gives no weight to the bad outcomes.
+\item \textbf{The violation of a promise}, for P04, P05 and P10. For P05 and P10, the script draws 20\,000 new situations. For P04 it counts the 400 nights of the card, because the text says that they are the full picture. This is an exact count and not a new sample.
+\item \textbf{The weight of the bad outcomes}, for P06 and P07. With weight 0 the model must give the best average, and the bad outcomes must make the objective worse.
+\item \textbf{Its own value and its neighbours}, for every problem. The optimum must agree with the evaluation of its own decision, and no small change of the decision may improve it. These two checks are ours.
+\end{itemize}
+
+\imp{The script cannot find a wrong model.} It asks the reference about itself, so it finds a slip of the code. A forgotten constraint, a wrong cost or a reference that is too careful can pass every check.
+
+\textbf{There is no evaluation on a new sample} for the other problems. Their texts give the full distribution, so the averages are exact.
+
+\textbf{Second, a blind solver, who is compulsory.} Another member models the card from its text, without seeing the reference. The two optimal values must agree with a difference of 0.1\,\% at most, and both are written in the metadata. A disagreement shows an ambiguous sentence or an error. The brief does not ask for this step. We add it because it is our best protection from a wrong model.
+
+\textbf{Third, the whole group} reads each sentence of the text against the reference, and signs the card. Some limits of the texts do not change the best answer, so only this reading finds that one is forgotten. A later change of the card cancels the signatures. The scripts refuse to freeze or to deliver a card without the three filters.
+
+\section{The experiment}\label{s:experiment}
+\textbf{The models} are the three of the brief: GPT-6, Gemini 3.1 Pro and DeepSeek-V4-Pro with thinking. Each run records the exact version, the thinking effort and the date. We propose the effort \texttt{high} for the three.
+
+\textbf{The two prompts} contain the same problem and ask for the same answer. The direct prompt says only ``formulate and solve''. The structured prompt adds six steps: sets, parameters, decisions and their timing, uncertainty, model and code. The difference between their results is the effect of those steps.
+
+\textbf{The answer} has a formulation and a Python program, which prints a JSON with the objective and the decision to take now. Only what the program prints counts, because an LLM without tools cannot know the numbers of its own program. We give the names of the values of the JSON. This reveals which decision comes first, so it makes the timing a little easier. We accept it because it lets a script compute the metrics.
+
+\textbf{The number of runs} is 120. Ten problems, three models and two prompts give 60. Two more repeats on P01, P04, P07, P09 and P10 add $5\times 3\times 2\times 2=60$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+\node[paso] (a) {Cards\\and references};
+\node[paso,right=of a] (b) {Checks\\and review};
+\node[paso,right=of b,fill=azul,text=white] (c) {\textbf{Freeze}\\before 20 January};
+\node[paso,right=of c] (d) {120 runs,\\raw answers kept};
+\node[paso,right=of d] (e) {Program runs,\\scores};
+\node[paso,right=of e] (f) {Errors\\classified};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f}\draw[flecha] (\x)--(\y);
+\end{tikzpicture}
+\caption{The order of the project. After the freeze, only a dated correction can change what is on its left.}\label{f:flow}
+\end{figure}
+
+Figure~\ref{f:flow} shows why the freeze matters. If we changed a problem after seeing an answer, we could adapt the test to the result. The freeze writes a fingerprint of the cards, their results, the prompts, the protocol and the scripts, and the runner and the scoring stop if one of them changed. A bug in a script can still be corrected, with a dated reason, and the runs stay valid. If a problem was wrong, its runs are discarded and done again. The final report lists these corrections. Each run is a new conversation, without memory, tools or web search.
+
+\section{The metrics}\label{s:metrics}
+The program of each answer runs in a separate process, with only the data of the card and a time limit. We then compute five things: if it \textbf{executes}, the \textbf{gap}, the \textbf{regret}, a \textbf{structural score} and the \textbf{error codes}.
+
+\textbf{The gap} compares the optimum that the LLM reports with ours. A gap of up to 1\,\% is a match, if our reference allows the decision.
+
+\textbf{The regret} judges the decision, and not the model. We take the decision of the LLM, $\hat{x}$, and evaluate it in our reference, whose optimum is $x^*$. $F$ is the objective of the reference:
+\[
+\text{Regret}(\hat{x})=\frac{F(\hat{x})-F(x^*)}{|F(x^*)|}\ \text{ to minimise,}\qquad \text{Regret}(\hat{x})=\frac{F(x^*)-F(\hat{x})}{|F(x^*)|}\ \text{ to maximise.}
+\]
+In GreenCrate, a model that uses the average demand orders 535 trays. Table~\ref{t:orders} gives its regret: $(1938.00-1916.40)/1938.00=1.1\,\%$. A negative regret would say that our reference is not the best. If our reference does not allow the decision, we count it as infeasible. A decision that is not made of finite numbers is a wrong format, and we count it apart.
+
+\textbf{The structural score} goes from 0 to 10. It gives up to two points for each of five items: decisions, timing, uncertainty, objective and constraints. Two members score each answer in separate sheets, where a code replaces the name of the model. An answer can still name its model in its own text.
+
+\textbf{The error codes} are E1 to E11 of the brief. The main ones are E1 (the average replaces the distribution), E2 (the later corrections are missing), E3 (a decision uses information from the future), E5 (wrong probabilities), E6 (a promise is handled wrongly) and E7 (the rule about bad outcomes is wrong). We add E12, no usable answer, and E13, a range without probabilities handled wrongly. One mistake gets one code.
+
+\textbf{No metric is enough alone.} We wrote three programs with an error for GreenCrate, and scored them with our own script. Table~\ref{t:seeded} gives the result.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Error put in on purpose & Order & Gap & Regret & What the numbers say\\
+\midrule
+E1, only the average demand & 535 & 7.66\,\% & 1.11\,\% & The gap finds it\\
+E2, no purchase on Friday & 550 & 1.86\,\% & 0.00\,\% & Only the gap finds it\\
+E5, three equal probabilities & 550 & 0.15\,\% & 0.00\,\% & \imp{Neither finds it: a match}\\
+\bottomrule
+\end{tabular}
+\caption{Three wrong models of GreenCrate. In E2 the demand above the order is lost.}\label{t:seeded}
+\end{table}
+
+The third row explains why two members also read the structure of each answer. We made this test only on GreenCrate. The author of each card can repeat it by hand, with wrong versions of the reference.
+
+\section{Results}\label{s:results}
+\begin{falta}
+No LLM has been asked. After the runs, this section gives:
+\begin{itemize}
+\item the share of answers that execute, that match and that are infeasible, by model and by prompt;
+\item the regret and the structural score, by model, by prompt and by class of problem;
+\item the frequency of each error code, by model and by prompt;
+\item the results apart by origin, and the variation between repeats;
+\item two or three failures in depth: what the LLM wrote, why it is wrong and its cost in regret.
+\end{itemize}
+\end{falta}
+
+\clearpage
+\section{The agent of the bonus: a design}\label{s:agent}
+The agent receives the first answer of an LLM and tries to repair it. It is not built. We compared three designs.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}YY@{}}
+\toprule
+Design & In favour & Against\\
+\midrule
+A skill, instructions for an agent such as Claude Code & Fast to write & The agent decides the steps, so two runs differ. It depends on one product, and we need to compare three LLMs\\
+A linear pipeline, as in our project of the GAIR course & Fixed steps, code that checks each answer, easy to measure & Every answer gets the same steps. A wrong model may need two corrections, and a right one needs none\\
+\textbf{A pipeline with a repair loop of at most three rounds} & Fixed steps and code that checks, and the number of corrections depends on the checks & A check can miss an error, or raise a false alarm\\
+\bottomrule
+\end{tabularx}
+\caption{Three designs for the agent. We recommend the third one.}\label{t:designs}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm]
+\node[paso] (a) {LLM\\formulates};
+\node[paso,right=of a] (b) {Code runs\\the program};
+\node[paso,right=of b] (c) {Code applies\\the checks};
+\node[paso,right=1.6cm of c,fill=azul,text=white] (d) {Final answer\\and its log};
+\node[paso,below=0.7cm of b] (e) {Feedback: the check\\that failed, its numbers};
+\draw[flecha] (a)--(b);\draw[flecha] (b)--(c);
+\draw[flecha] (c)--node[above,font=\scriptsize]{all pass,}node[below,font=\scriptsize]{or round 3}(d);
+\draw[flecha] (c.south)|-node[pos=0.25,right,font=\scriptsize]{a check fails}(e.east);
+\draw[flecha] (e.west)-|(a.south);
+\end{tikzpicture}
+\caption{The recommended agent. The LLM writes the model, and plain Python decides what happens next.}\label{f:agent}
+\end{figure}
+
+\textbf{It is plain Python}, with one function for each check and a \texttt{for} loop. Three rounds do not need LangGraph or another framework. It keeps the good part of the GAIR agent: the model proposes and the code checks.
+
+\textbf{The checks never use our reference}, because a real manager does not have one. They test how the program behaves. For E1, we replace the cases by their average and run the program again: if the optimum does not change, the program probably ignored the distribution. For E5, we change the probabilities and expect a change. For E3 and E6, the LLM must also return its decisions for each case, so that code can compare them and simulate the promise.
+
+\textbf{The test of the agent} has three arms: the first answer, the agent, and the same number of rounds with only ``check your answer''. The third arm shows if our checks help, or if a second attempt is enough. We tune the checks on GreenCrate and on half of the problems, and we report the other half apart. The 4 and 5 points of the bonus also need the problems of another group.
+
+\begin{falta}
+The decision of the group to build the agent, the agent and its results.
+\end{falta}
+
+\section{Limits}\label{s:limits}
+\begin{itemize}
+\item Ten problems show the kinds of error of each LLM. They are too few for a precise ranking.
+\item An LLM wrote the stories. Another LLM may find them easier than the text of a real manager. The members should rewrite each story in their own words before the freeze.
+\item The data are invented, although the situations come from student life.
+\item The names of the values in the JSON reveal a part of the timing.
+\item The separate process limits the time and the data of a program. It does not protect the computer from a hostile program.
+\end{itemize}
+
+\section{Contributions and use of AI}\label{s:ai}
+\begin{falta}
+The contribution of each member. The brief asks for it, and the marks can change by member.
+\end{falta}
+
+\textbf{Declaration of the use of AI, at this date.} We used Claude (Claude Code, Opus 5.6) for these tasks:
+\begin{itemize}
+\item the first draft of the ten stories, their data and their metadata;
+\item private models of the ten problems, to test the data, and more private models in three audits of the work by other AI agents. They are not kept in the project;
+\item the two prompts, the checklist and the rules of the error codes;
+\item all the scripts and their tests, and the code of the GreenCrate example from the model printed in the brief;
+\item the first draft of this report, with the design of the agent.
+\end{itemize}
+\imp{So an AI has solved these problems, and none of those solutions is our reference.} Claude gave us no formulation and no optimal value of any of the ten. We update this list with each new use.
+
+\appendix
+\section{Where everything is}\label{s:files}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}
+\toprule
+Place & What it has\\
+\midrule
+\texttt{Benchmark/P01\_...} to \texttt{P10\_...} & One folder for each problem\\
+\texttt{Benchmark/EX\_GreenCrate} & The finished example, which shows how to write a card\\
+\texttt{Protocol/} & The two prompts, the form of the answer, the rules of the metrics and the plan of the runs\\
+\texttt{Code/README.md} & The commands, in order, and how to write a reference\\
+\texttt{Runs/} & Created by the runner: the prompt and the raw answer of each run, with its model and date\\
+\texttt{Discarded/} & Created by a correction after the freeze: the runs of a problem that was wrong \\
+\texttt{Blind/} & Created before the scoring by hand: the answers without the name of the model, and the sheets\\
+\texttt{scoring\_sheet.csv} & Created by the scoring: one row for each run. \texttt{summary.csv} and \texttt{repeats.csv} come from it\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{References}
+{\small \imp{The three papers are the reading list of the brief. We have not read them for this version.}\par
+Y. Fang, \emph{SO Mini-Challenge: Can LLMs model decisions under uncertainty?}, CentraleSupélec, 2026-2027.\par
+A. Talebi, \emph{Large Language Model-Based Automatic Formulation for Stochastic Optimization Models}, arXiv:2508.17200.\par
+A. AhmadiTeshnizi, W. Gao and M. Udell, \emph{OptiMUS: Optimization Modeling Using MIP Solvers and Large Language Models}, arXiv:2310.06116.\par
+\emph{Opti-Agent-Bench: Benchmarking End-to-End Optimization R\&D Agents on Real-World Business Problems}, arXiv:2607.10768.\par
+}
+\end{document}

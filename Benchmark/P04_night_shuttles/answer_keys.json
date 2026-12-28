@@ -1,0 +1,26 @@
+{
+  "coaches_massy": {
+    "type": "integer",
+    "min": 0,
+    "max": 6,
+    "meaning": "coaches on the Massy line"
+  },
+  "coaches_paris": {
+    "type": "integer",
+    "min": 0,
+    "max": 6,
+    "meaning": "coaches on the Paris line"
+  },
+  "minibuses_massy": {
+    "type": "integer",
+    "min": 0,
+    "max": 6,
+    "meaning": "minibuses on the Massy line"
+  },
+  "minibuses_paris": {
+    "type": "integer",
+    "min": 0,
+    "max": 6,
+    "meaning": "minibuses on the Paris line"
+  }
+}

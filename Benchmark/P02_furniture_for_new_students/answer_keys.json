@@ -1,0 +1,23 @@
+{
+  "beds": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "beds ordered in July"
+  },
+  "desks": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "desks ordered in July"
+  },
+  "chairs": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "chairs ordered in July"
+  },
+  "trucks": {
+    "type": "integer",
+    "min": 0,
+    "max": 4,
+    "meaning": "trucks paid in July"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "room_A": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room A, or closed"
+  },
+  "room_B": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room B, or closed"
+  },
+  "room_C": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room C, or closed"
+  },
+  "room_D": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room D, or closed"
+  },
+  "room_E": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room E, or closed"
+  },
+  "room_F": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room F, or closed"
+  },
+  "room_G": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room G, or closed"
+  },
+  "room_H": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room H, or closed"
+  },
+  "room_I": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room I, or closed"
+  },
+  "room_J": {
+    "type": "choice",
+    "options": [
+      "closed",
+      "algebra",
+      "physics",
+      "economics",
+      "history",
+      "biology",
+      "law"
+    ],
+    "meaning": "exam in room J, or closed"
+  },
+  "hall_groups": {
+    "type": "integer",
+    "min": 0,
+    "max": 12,
+    "meaning": "groups of 10 tables hired"
+  }
+}

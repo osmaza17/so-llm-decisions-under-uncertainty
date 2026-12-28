@@ -1,0 +1,74 @@
+{
+  "exams": {
+    "algebra": {
+      "usual_students": 112,
+      "largest_extra": 34
+    },
+    "physics": {
+      "usual_students": 86,
+      "largest_extra": 40
+    },
+    "economics": {
+      "usual_students": 64,
+      "largest_extra": 22
+    },
+    "history": {
+      "usual_students": 48,
+      "largest_extra": 30
+    },
+    "biology": {
+      "usual_students": 75,
+      "largest_extra": 26
+    },
+    "law": {
+      "usual_students": 38,
+      "largest_extra": 18
+    }
+  },
+  "most_exams_above_usual": 2,
+  "rooms": {
+    "A": {
+      "seats": 120,
+      "cost": 150
+    },
+    "B": {
+      "seats": 100,
+      "cost": 132
+    },
+    "C": {
+      "seats": 90,
+      "cost": 118
+    },
+    "D": {
+      "seats": 80,
+      "cost": 104
+    },
+    "E": {
+      "seats": 70,
+      "cost": 96
+    },
+    "F": {
+      "seats": 60,
+      "cost": 80
+    },
+    "G": {
+      "seats": 50,
+      "cost": 70
+    },
+    "H": {
+      "seats": 40,
+      "cost": 58
+    },
+    "I": {
+      "seats": 40,
+      "cost": 60
+    },
+    "J": {
+      "seats": 30,
+      "cost": 46
+    }
+  },
+  "tables_per_group": 10,
+  "cost_per_group": 19,
+  "max_groups": 12
+}

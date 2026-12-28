@@ -1,0 +1,26 @@
+{
+  "gates": {
+    "type": "integer",
+    "min": 0,
+    "max": 84,
+    "meaning": "volunteers signed up in March for: gates"
+  },
+  "bar": {
+    "type": "integer",
+    "min": 0,
+    "max": 84,
+    "meaning": "volunteers signed up in March for: bar"
+  },
+  "cloakroom": {
+    "type": "integer",
+    "min": 0,
+    "max": 84,
+    "meaning": "volunteers signed up in March for: cloakroom"
+  },
+  "cleaning": {
+    "type": "integer",
+    "min": 0,
+    "max": 84,
+    "meaning": "volunteers signed up in March for: cleaning"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "packs_forest": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "packs of bottled water sent to forest"
+  },
+  "tanker_forest": {
+    "type": "integer",
+    "min": 0,
+    "max": 1,
+    "meaning": "tankers at forest"
+  },
+  "boxes_forest": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "boxes of food sent to forest"
+  },
+  "trips_forest": {
+    "type": "integer",
+    "min": 0,
+    "max": 14,
+    "meaning": "van trips to forest"
+  },
+  "packs_lake": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "packs of bottled water sent to lake"
+  },
+  "tanker_lake": {
+    "type": "integer",
+    "min": 0,
+    "max": 1,
+    "meaning": "tankers at lake"
+  },
+  "boxes_lake": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "boxes of food sent to lake"
+  },
+  "trips_lake": {
+    "type": "integer",
+    "min": 0,
+    "max": 14,
+    "meaning": "van trips to lake"
+  },
+  "packs_hill": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "packs of bottled water sent to hill"
+  },
+  "tanker_hill": {
+    "type": "integer",
+    "min": 0,
+    "max": 1,
+    "meaning": "tankers at hill"
+  },
+  "boxes_hill": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "boxes of food sent to hill"
+  },
+  "trips_hill": {
+    "type": "integer",
+    "min": 0,
+    "max": 14,
+    "meaning": "van trips to hill"
+  },
+  "packs_village": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "packs of bottled water sent to village"
+  },
+  "tanker_village": {
+    "type": "integer",
+    "min": 0,
+    "max": 1,
+    "meaning": "tankers at village"
+  },
+  "boxes_village": {
+    "type": "integer",
+    "min": 0,
+    "meaning": "boxes of food sent to village"
+  },
+  "trips_village": {
+    "type": "integer",
+    "min": 0,
+    "max": 14,
+    "meaning": "van trips to village"
+  }
+}

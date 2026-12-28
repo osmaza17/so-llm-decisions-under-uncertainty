@@ -1,0 +1,57 @@
+{
+  "checkpoints": [
+    "forest",
+    "lake",
+    "hill",
+    "village"
+  ],
+  "water_litres": {
+    "forest": {
+      "mean": 1450,
+      "standard_deviation": 190
+    },
+    "lake": {
+      "mean": 2097,
+      "standard_deviation": 310
+    },
+    "hill": {
+      "mean": 1748,
+      "standard_deviation": 260
+    },
+    "village": {
+      "mean": 1200,
+      "standard_deviation": 150
+    }
+  },
+  "food_portions": {
+    "forest": {
+      "mean": 625,
+      "standard_deviation": 90
+    },
+    "lake": {
+      "mean": 980,
+      "standard_deviation": 140
+    },
+    "hill": {
+      "mean": 1150,
+      "standard_deviation": 170
+    },
+    "village": {
+      "mean": 500,
+      "standard_deviation": 80
+    }
+  },
+  "minimum_share_of_editions": 0.95,
+  "pack_litres": 6,
+  "pack_cost": 2.28,
+  "tanker_cost": 240,
+  "tanker_litres": 1500,
+  "max_tankers": 2,
+  "box_portions": 48,
+  "box_cost": 31,
+  "van_capacity_kg": 900,
+  "van_trip_cost": 85,
+  "max_van_trips": 14,
+  "kg_per_litre": 1.0,
+  "kg_per_portion": 0.25
+}

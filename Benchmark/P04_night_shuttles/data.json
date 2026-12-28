@@ -1,0 +1,9 @@
+{
+  "coach_seats": 50,
+  "coach_cost_per_night": 330,
+  "max_coaches_total": 6,
+  "minibus_seats": 19,
+  "minibus_cost_per_night": 150,
+  "max_minibuses_total": 6,
+  "minimum_share_of_good_nights": 0.95
+}

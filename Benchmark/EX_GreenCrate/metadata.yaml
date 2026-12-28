@@ -1,0 +1,13 @@
+id: EX
+title: GreenCrate, the worked example of the brief
+class: two_stage
+origin: brief_example
+sense: max
+difficulty: easy
+checks:
+- order
+author: Yiping Fang (brief, pages 6 to 8)
+reference_written_by: Yiping Fang (brief, page 7). Code written with Claude from that model.
+pitfalls: Ordering the mean demand is almost as good as the optimum, so the regret alone hides the error
+reviewed_by: {}
+ai_use: The code of this example was written with Claude. The model is the one printed in the brief. It does not count among the 10 problems.

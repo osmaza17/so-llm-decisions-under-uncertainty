@@ -1,0 +1,3 @@
+{
+  "trays": {"type": "number", "min": 0, "meaning": "trays ordered on Monday, in boxes"}
+}

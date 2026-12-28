@@ -1,0 +1,14 @@
+{
+  "chalets": {
+    "type": "integer",
+    "min": 0,
+    "max": 40,
+    "meaning": "chalets reserved in October"
+  },
+  "coaches": {
+    "type": "integer",
+    "min": 0,
+    "max": 7,
+    "meaning": "coaches reserved in October"
+  }
+}

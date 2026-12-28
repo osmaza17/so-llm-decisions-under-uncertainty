@@ -1,0 +1,46 @@
+{
+  "fixed_q1": {
+    "type": "number",
+    "min": 0,
+    "max": 350,
+    "meaning": "MWh at the fixed price in quarter 1"
+  },
+  "protected_q1": {
+    "type": "number",
+    "min": 0,
+    "meaning": "MWh protected in quarter 1"
+  },
+  "fixed_q2": {
+    "type": "number",
+    "min": 0,
+    "max": 350,
+    "meaning": "MWh at the fixed price in quarter 2"
+  },
+  "protected_q2": {
+    "type": "number",
+    "min": 0,
+    "meaning": "MWh protected in quarter 2"
+  },
+  "fixed_q3": {
+    "type": "number",
+    "min": 0,
+    "max": 350,
+    "meaning": "MWh at the fixed price in quarter 3"
+  },
+  "protected_q3": {
+    "type": "number",
+    "min": 0,
+    "meaning": "MWh protected in quarter 3"
+  },
+  "fixed_q4": {
+    "type": "number",
+    "min": 0,
+    "max": 350,
+    "meaning": "MWh at the fixed price in quarter 4"
+  },
+  "protected_q4": {
+    "type": "number",
+    "min": 0,
+    "meaning": "MWh protected in quarter 4"
+  }
+}

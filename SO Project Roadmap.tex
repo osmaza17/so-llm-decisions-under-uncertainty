@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Cambria}[BoldFont={Cambria Bold},ItalicFont={Cambria Italic},BoldItalicFont={Cambria Bold Italic}]
+\setmonofont{Consolas}[Scale=0.9]
+\usepackage[english]{babel}
+\newcommand{\tFase}{Phase}
+\newcommand{\tHecha}{Finished}
+\newcommand{\tCurso}{In progress}
+\newcommand{\tNada}{Not begun}
+\newcommand{\tObjetivo}{Objective:}
+\newcommand{\tFin}{Finished when:}
+\newcommand{\tNecesita}{Needs:}
+\usepackage{microtype,xcolor,booktabs,tabularx,array,float,enumitem,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage[font=footnotesize,skip=4pt]{caption}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\clubpenalty=10000
+\widowpenalty=10000
+\definecolor{importante}{HTML}{C00000}
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{naranja}{HTML}{C55A11}
+\newcommand{\imp}[1]{\textcolor{importante}{#1}}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vskip 0.4em{\@date\par}\end{center}\vskip 0.2em}
+\makeatother
+\newcommand{\chip}[4]{\tikz[baseline=(c.base)]\node[draw=azul!70,fill=#1,text=#2,rounded corners=2pt,inner xsep=0pt,inner ysep=0.4pt,text width=1.95cm,align=center,font=\footnotesize#4](c){#3\strut};}
+\newcommand{\F}{\chip{azul}{white}{\tHecha}{\bfseries}}
+\newcommand{\I}{\chip{azul!22}{black}{\tCurso}{}}
+\newcommand{\N}{\chip{white}{black}{\tNada}{}}
+\newcommand{\gh}{0.45}
+\newcommand{\gd}{0.0735}
+\newcommand{\barra}[6]{%
+  \node[anchor=base east,font=\footnotesize,inner sep=0pt] at (-4.35,-#1*\gh-0.1) {#1};
+  \node[anchor=base west,font=\footnotesize,inner sep=0pt] at (-4.2,-#1*\gh-0.1) {\hyperref[f:#1]{#6}};
+  \ifnum#4>#3 \draw[azul,dashed,fill=white] (#3*\gd,-#1*\gh+0.13) rectangle (#4*\gd,-#1*\gh-0.13);\fi
+  \ifnum#3>#2 \draw[azul,fill=#5] (#2*\gd,-#1*\gh+0.13) rectangle (#3*\gd,-#1*\gh-0.13);\fi}
+\newcommand{\dep}[3]{\fill[gray!60!black] (#2*\gd,-#1*\gh-0.13) circle (0.9pt); \draw[gray!60!black,-{Stealth[length=4.5pt]}] (#2*\gd,-#1*\gh-0.13) -- (#2*\gd,-#3*\gh+0.13);}
+\newcommand{\sigue}[4]{\draw[gray!60!black,-{Stealth[length=4.5pt]}] (#2*\gd,-#1*\gh)-|(#3*\gd,-#4*\gh+0.13);}
+\newcommand{\fase}[3]{\subsection*{\texorpdfstring{\tFase{} #1. #2\hfill{\normalfont#3}}{\tFase{} #1. #2}}\phantomsection\label{f:#1}}
+\newenvironment{subs}{\par\small\tabularx{\linewidth}{@{}L{0.75cm}Y@{\hspace{8pt}}l@{}}\toprule}{\bottomrule\endtabularx\par}
+\newcommand{\objetivo}[1]{\textbf{\tObjetivo} #1\par}
+\newcommand{\fin}[1]{\textbf{\textcolor{azul}{\tFin}} #1\par}
+\newcommand{\necesita}[1]{\textbf{\textcolor{azul}{\tNecesita}} #1\par}
+\newcommand{\fila}[5]{\hyperref[f:#1]{#1} & \textbf{#2} & #3 & #4 & #5 \\}
+\newcommand{\prop}{\textsuperscript{P}}
+
+\title{SO mini-challenge: project roadmap}
+\date{Status on 28 December 2026.}
+
+\begin{document}
+\maketitle
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}r@{\hspace{6pt}}L{4.4cm}Yl@{\hspace{8pt}}L{2.3cm}@{}}
+\toprule
+ & \tFase & What it gives & State & Needs \\
+\midrule
+\fila{1}{The ground rules}{A shared reading of the brief, and an author for each problem}{\I}{Yiping Fang}
+\fila{2}{The problem cards}{At least 10 problems with their data and their reference model}{\I}{1}
+\fila{3}{The check of the references}{References that the whole group trusts}{\I}{2}
+\fila{4}{The protocol and the freeze}{Prompts, metrics and scoring script, fixed before the first run}{\I}{3, Yiping Fang}
+\fila{5}{The benchmark package}{The first delivery: one folder for each problem}{\I}{3, 4}
+\fila{6}{The runs with the LLMs}{Every prompt and every raw answer, in one log}{\I}{4}
+\fila{7}{The scores and the errors}{How often each LLM fails, and why}{\N}{6}
+\fila{8}{The agent (bonus)}{A loop that finds or repairs the errors}{\I}{7, another group}
+\fila{9}{The report and the final delivery}{A report of 10 pages at most, with the log and the scores}{\I}{7}
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-0.9em}
+{\footnotesize The mark \prop{} is a proposal that the group has not agreed on yet.\par}
+
+\vspace{-0.4em}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \renewcommand{\gh}{0.41}\renewcommand{\gd}{0.128}
+  \foreach \a/\b/\m in {0/31/{December},31/62/{January},62/90/{February}}
+    {\draw[azul!25] (\a*\gd,0)--(\a*\gd,-9.6*\gh); \node[anchor=base,font=\footnotesize\bfseries,text=azul] at (\a*\gd/2+\b*\gd/2,0.55) {\m};}
+  \draw[azul!60] (0,0)--(90*\gd,0);
+  \foreach \x/\c/\w in {50/white/20,61/white/31,89/white/28}
+    {\draw[azul!60,densely dotted] (\x*\gd,0)--(\x*\gd,-9.6*\gh); \node[diamond,draw=azul,fill=\c,inner sep=1.7pt] at (\x*\gd,0) {}; \node[font=\scriptsize,inner sep=1pt] at (\x*\gd,0.27) {\w};}
+  \draw[importante,thick] (27*\gd,0)--(27*\gd,-9.6*\gh); \node[font=\scriptsize,text=importante,inner sep=1pt] at (27*\gd,0.27) {today};
+  \barra{1}{16}{27}{36}{azul!22}{The ground rules}
+  \barra{2}{22}{27}{44}{azul!22}{The problem cards}
+  \barra{3}{26}{27}{47}{azul!22}{The check of the references}
+  \barra{4}{26}{27}{49}{azul!22}{The protocol, the freeze}
+  \barra{5}{26}{27}{60}{azul!22}{The benchmark package}
+  \barra{6}{26}{27}{60}{azul!22}{The runs with the LLMs}
+  \barra{7}{67}{67}{77}{white}{The scores, the errors}
+  {\colorlet{azul}{naranja}\barra{8}{26}{27}{85}{azul!22}{The agent (optional)}}
+  \barra{9}{26}{27}{88}{azul!22}{The report, the delivery}
+  \dep{1}{32}{2}
+  \dep{2}{40}{3}
+  \dep{3}{46}{4}
+  \dep{4}{48.5}{5}
+  \sigue{4}{49}{53}{6}
+  \sigue{6}{60}{69}{7}
+  \dep{7}{76}{8}
+  \dep{7}{73}{9}
+\end{tikzpicture}
+\caption{The Gantt. The filled part of a bar has passed, and \textbf{the dashed part is an estimate that the group has not agreed on.} An arrow goes from a phase to one that needs it, whole or in part. The diamonds are the freeze (before 20 January), the package (31 January) and the final delivery (28 February).}
+\end{figure}
+
+\textbf{Where we are.}
+The ten problems have a draft of their text, data and metadata. The protocol has a draft, and the scripts work on GreenCrate, the example of the brief.
+\imp{No reference model is written}, and only the members can write them.
+
+\textbf{The order of what is left.}
+Phases 1 to 4 end in order, because a problem changed after the first run loses its runs.
+After the freeze, the package (5) and the runs (6) go at the same time, and then come the scores (7) and the report (9).
+The agent (8) is a bonus. Its design exists, and its construction starts only when the scores exist.
+
+\clearpage
+\section*{The phases}
+
+\fase{1}{The ground rules}{\I}
+\objetivo{to know what the brief asks, and to share the work.}
+\begin{subs}
+1.1 & The brief, read and explained in a note with its sources & \F \\
+1.2 & The group: Óscar, Mohammed Yassine Bihi and Pierre Simon & \F \\
+1.3 & The share of the problems: 3 or 4 for each member, by class & \N \\
+1.4 & The answers of Yiping Fang to the open questions of the last section & \N \\
+1.5 & The starter kit: an example card, a scoring script, the structured prompt and the scoring sheet. The brief promises it, and the course had not published it at our last check & \N \\
+\end{subs}
+\fin{each problem has an author and a class, and the answers of Yiping Fang are in our notes.}
+\necesita{the kit and the answers of Yiping Fang. Phase 2 can start without them.}
+
+\fase{2}{The problem cards}{\I}
+\objetivo{to write at least 10 problems the way a manager tells them, each with a reference model of our own.}
+
+A card has six pieces: the text, the data, the reference formulation, its Python code, the results and the metadata.
+\begin{subs}
+2.1 & The choice of the situations. The ten cover the minimum of each class, and the group has not approved them & \I \\
+2.2 & One complete card for each member, reviewed together before the others are finished\prop{} & \N \\
+2.3 & Two-stage problems with recourse: P01, P02 and P03. Text and data drafted, reference missing & \I \\
+2.4 & Problems with chance constraints: P04 and P05. Text and data drafted, reference missing & \I \\
+2.5 & Problems with aversion to risk: P06 and P07. Text and data drafted, reference missing & \I \\
+2.6 & Free problems: P08 (static), P09 (multistage) and P10 (robust). Text and data drafted, reference missing & \I \\
+\end{subs}
+\fin{there are at least 10 complete cards. At most 3 adapt a textbook example, and no text says ``two-stage'', ``recourse'', ``scenario'' or ``chance constraint''.}
+\necesita{the share of 1.3. \imp{The reference formulations are ours: an LLM must not write them.}}
+
+\fase{3}{The check of the references}{\I}
+\objetivo{to be sure that each reference is right, because a wrong one invalidates every score computed against it.}
+\begin{subs}
+3.1 & Two-stage: the values WS, RP and EEV are in the right order. The card gives EVPI and VSS & \N \\
+3.2 & Chance constraints: the violation respects the allowed level, on a new sample in P05 and P10 and on the 400 nights of the card in P04 & \N \\
+3.3 & Risk: with a risk weight of 0, the model gives the risk-neutral solution & \N \\
+3.4 & Free problems: one check chosen for each problem, because the brief gives none for this class\prop{} & \N \\
+3.5 & Another member models each card from its text alone, without seeing the reference, and the two values agree. The scripts refuse a card without it\prop{} & \N \\
+3.6 & The whole group reviews every card, and reads each sentence of the text against the reference & \N \\
+3.7 & The script that makes the checks 3.1 to 3.4, tested on GreenCrate and with invented numbers. It cannot find a wrong model, so 3.5 and 3.6 are compulsory & \F \\
+\end{subs}
+\fin{every card passes the check of its class, and the three members have approved it.}
+\necesita{the cards of phase 2. Each card can be checked as soon as it is written.}
+
+\fase{4}{The protocol and the freeze}{\I}
+\objetivo{to decide how we ask and how we score, before we see any answer.}
+\begin{subs}
+4.1 & The two prompts: the direct one and the structured one. Drafted, not approved by the group & \I \\
+4.2 & The form of the answer: the formulation, code that runs, and the first-stage decision in JSON. Drafted, not approved & \I \\
+4.3 & The scoring script: if the code runs, the objective gap and the regret of the decision. Written and tested on GreenCrate & \F \\
+4.4 & The structural score: a checklist with partial credit. Drafted, not approved & \I \\
+4.5 & The error codes: E1 to E11 of the brief, two of our own, and one rule to assign each. Drafted, not approved & \I \\
+4.6 & A trial of the script on the example of the brief, GreenCrate, with errors that we put in ourselves and no LLM & \F \\
+4.7 & \textbf{The freeze} of the problems, the prompts and the metrics & \N \\
+\end{subs}
+\fin{one saved version holds the problems, the prompts and the metrics, and later corrections have a date and a reason.}
+\necesita{phase 3 complete. If the kit (1.5) arrives, we compare its script with ours.}
+
+\fase{5}{The benchmark package}{\I}
+\objetivo{to deliver the problems in the form that the brief asks.}
+\begin{subs}
+5.1 & One folder for each problem, with \texttt{description.md}, the data, \texttt{reference.tex}, \texttt{reference.py}, \texttt{results.json} and \texttt{metadata.yaml}. The folders exist, and the references and their results are missing & \I \\
+5.2 & Each \texttt{reference.py} gives the same results on the computer of another member\prop{} & \N \\
+5.3 & \textbf{The first delivery}: one zip with the names of the members, in the Nextcloud folder & \N \\
+5.4 & The script that builds the zip, and refuses while something is missing & \F \\
+\end{subs}
+\fin{the zip is in the Nextcloud folder.}
+\necesita{the frozen problems of 4.7.}
+
+\fase{6}{The runs with the LLMs}{\I}
+\objetivo{to ask every LLM the same thing in the same way, and to keep every answer.}
+\begin{subs}
+6.1 & Access to GPT-6, Gemini 3.1 Pro and DeepSeek-V4-Pro with thinking & \N \\
+6.2 & A clean session for each run, with no history and no access to our reference\prop{} & \N \\
+6.3 & Every combination once: 10 problems, 3 LLMs and 2 prompts are 60 runs & \N \\
+6.4 & Three repeats on at least 5 problems. With all the LLMs and prompts, they add 60 runs & \N \\
+6.5 & The log: each prompt and each raw answer, with the name of the LLM and the date & \N \\
+6.6 & The script that prepares and sends the runs. Tested with a fake server, never with a real LLM & \F \\
+\end{subs}
+\fin{every planned run has its raw answer in the log.}
+\necesita{the freeze of 4.7. A free chat is enough, and an API is optional.}
+
+\fase{7}{The scores and the errors}{\N}
+\objetivo{to measure the answers by running them, and to explain why they fail.}
+\begin{subs}
+7.1 & The code of each answer executed, with its gap and its regret & \N \\
+7.2 & The structural score and the error codes of each answer & \N \\
+7.3 & The scoring sheet, with one row for each run & \N \\
+7.4 & The frequency of each error code, by LLM and by prompt & \N \\
+7.5 & The results separated by origin: our own problems and textbook examples & \N \\
+7.6 & Two or three failures in depth: what is wrong, why, and its cost in regret & \N \\
+\end{subs}
+\fin{every run has a complete row in the sheet, and the tables of 7.4 and 7.5 come from it.}
+\necesita{the runs of phase 6.}
+
+\fase{8}{The agent (bonus)}{\I}
+\objetivo{to find or repair the errors of the LLMs. The project can end without this phase.}
+\begin{subs}
+8.1 & The decision to build it or not, once the scores of phase 7 exist & \N \\
+8.2 & The loop: the code of the LLM runs, our checks look for errors, and the LLM corrects & \N \\
+8.3 & A measured improvement on our own problems (3 points) & \N \\
+8.4 & A measured improvement on the problems of another group (4 points) & \N \\
+8.5 & A clear improvement on those problems and on unseen ones, with a demo (5 points) & \N \\
+8.6 & The design: plain Python with a repair loop of at most three rounds\prop{} & \F \\
+\end{subs}
+\fin{the results with the agent and without it are in one table.}
+\necesita{the error codes of 7.4 and, for 8.4 and 8.5, the problems of another group.}
+
+\fase{9}{The report and the final delivery}{\I}
+\objetivo{to explain what we did and what we found, and to deliver everything.}
+\begin{subs}
+9.1 & The report, of 10 pages at most. A first version explains the design, without results & \I \\
+9.2 & The contribution of each member, and the appendix & \N \\
+9.3 & The declaration of every use of AI. Up to date on the day of this status & \I \\
+9.4 & \textbf{The final delivery}: the log, the scoring sheet and the report, in the Nextcloud folder & \N \\
+9.5 & The presentation. The grading includes it, and the brief gives no defence & \N \\
+\end{subs}
+\fin{the three pieces of 9.4 are in the Nextcloud folder, and the presentation is done if there is one.}
+\necesita{phase 7, and phase 8 if we build the agent.}
+
+\section*{What is needed to call the project finished}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}YlL{5.2cm}@{}}
+\toprule
+What the brief asks & \tFase & Today \\
+\midrule
+Benchmark quality (1.5 points): at least 10 verified problems, with the minimum of each class & 2, 3, 5 & Ten texts with data, and no reference \\
+Evaluation protocol (1.5 points): 3 LLMs, 2 prompts, and everything fixed before the first run & 4, 6 & Drafted, not approved and not frozen \\
+Error analysis (1.5 points): frequency of each code, and 2 or 3 failures in depth & 7 & Not begun \\
+Report and presentation (1.5 points) & 9 & A first version, without results \\
+The use of AI, declared & 9.3 & Declared up to today \\
+Bonus, not compulsory (up to 5 points): the agent & 8 & Designed, and its construction not decided \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{What could change this roadmap}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}YlL{5.2cm}@{}}
+\toprule
+Open decision & Who answers & What it changes \\
+\midrule
+When the starter kit arrives & Yiping Fang & Phase 4: we compare its script and its prompt with ours \\
+If an adapted public dataset counts among the 3 textbook examples & Yiping Fang & The choice of 2.1. Until he answers, we count it \\
+If there is a defence & Yiping Fang & Phase 9.5 \\
+Which ten situations we keep, and who writes each one & The group & Phases 1.3 and 2 \\
+If we build the agent, and up to which level & The group & Phase 8 \\
+Which group shares its problems with us & Another group & Phases 8.4 and 8.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

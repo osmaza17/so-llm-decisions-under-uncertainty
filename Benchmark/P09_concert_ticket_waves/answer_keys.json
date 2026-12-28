@@ -1,0 +1,25 @@
+{
+  "january_price": {
+    "type": "choice",
+    "options": [
+      20,
+      28,
+      36
+    ],
+    "meaning": "price of the January wave"
+  },
+  "january_tickets": {
+    "type": "choice",
+    "options": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400
+    ],
+    "meaning": "tickets on sale in January"
+  }
+}

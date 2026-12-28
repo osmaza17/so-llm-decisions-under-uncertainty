@@ -1,0 +1,32 @@
+{
+  "places": 420,
+  "prices": [
+    20,
+    28,
+    36
+  ],
+  "pack_size": 50,
+  "cost_per_person": 6,
+  "january_mood_probability": {
+    "cold": 0.3,
+    "warm": 0.45,
+    "hot": 0.25
+  },
+  "next_mood_probability": {
+    "cold": {
+      "cold": 0.6,
+      "warm": 0.3,
+      "hot": 0.1
+    },
+    "warm": {
+      "cold": 0.2,
+      "warm": 0.55,
+      "hot": 0.25
+    },
+    "hot": {
+      "cold": 0.05,
+      "warm": 0.3,
+      "hot": 0.65
+    }
+  }
+}

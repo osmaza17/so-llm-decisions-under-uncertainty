@@ -1,0 +1,30 @@
+{
+  "items": [
+    "bed",
+    "desk",
+    "chair"
+  ],
+  "purchase_price_july": {
+    "bed": 62,
+    "desk": 38,
+    "chair": 14
+  },
+  "selling_price": {
+    "bed": 85,
+    "desk": 55,
+    "chair": 22
+  },
+  "volume_m3": {
+    "bed": 0.9,
+    "desk": 0.5,
+    "chair": 0.2
+  },
+  "truck_capacity_m3": 30,
+  "truck_cost": 260,
+  "max_trucks": 4,
+  "september_price_increase": 0.3,
+  "van_capacity_m3": 20,
+  "van_cost": 190,
+  "voucher_per_missing_piece": 10,
+  "dealer_share_of_july_price": 0.45
+}

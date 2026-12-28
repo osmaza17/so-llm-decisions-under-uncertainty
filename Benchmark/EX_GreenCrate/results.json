@@ -1,0 +1,48 @@
+{
+  "id": "EX",
+  "inputs": {
+    "description.md": "6dba393a04e07e0eef9139d01d041a10bd9032a840a48b48f129e48894172d83",
+    "data.json": "d34d8d4f4c5fb8ee627a5dbb252b26804e287d469c7a1e02d590221bf7be9d65",
+    "cases.csv": "9802a4face6c1da6bfabfb613a7ee0833de56764fc1aa7a5c717cd2c4335287c",
+    "answer_keys.json": "924b359679c68c461835344bcdcfce93bced170bac6aaf559cbcb954eb5d9650",
+    "reference.tex": "11166a543675ea3cd8a5bda9df6d2f9021743608a5588e0e7c3d66725467ae0d",
+    "reference.py": "7538dcb937ebc0bc4f5fa1cbe47b6a16f82cecb6475deea0280643b0728cd14b",
+    "metadata.yaml": "7cd9d6875b2165b041734879aec859c1ca7a13ae45657a0ec8862ebb8261d294",
+    "check_reference.py": "6527ae5e22c6780c42f2d26dfdeebfcc93d0346e513fa15db125862f444869ae",
+    "samplers.py": "ea5b27b16a26dab2b95ab5025140ad24c99d9cdeb3649fd41c80af66f74f17a5",
+    "common.py": "7c878e2f9e477958fcd027b81e45a474300e036ea9477aea28ea757bdfc965b9"
+  },
+  "objective": 1938.0,
+  "decision": {
+    "trays": 550.0
+  },
+  "values": {
+    "RP": 1938.0,
+    "WS": 2086.5,
+    "EEV": 1916.3999999999999,
+    "EVPI": 148.5,
+    "VSS": 21.600000000000136,
+    "mean_value_decision": {
+      "trays": 535.0
+    }
+  },
+  "checks": {
+    "form": {
+      "passed": true,
+      "detail": "the decision has the form of answer_keys.json"
+    },
+    "own_value": {
+      "passed": true,
+      "detail": "evaluate gives 1938.0 for the decision of solve"
+    },
+    "order": {
+      "passed": true,
+      "detail": "WS, RP and EEV are in the right order"
+    },
+    "neighbours": {
+      "passed": true,
+      "detail": "none of 4 neighbours is better"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,34 @@
+{
+  "note": "The three models are the ones that the brief requires. api_id is null because nobody has checked the exact identifiers. effort is a proposal, the same for the three models: check that each provider accepts it. The freeze is refused while one of them is missing.",
+  "base_url": "https://openrouter.ai/api/v1/chat/completions",
+  "models": [
+    {
+      "name": "GPT-6",
+      "api_id": null,
+      "effort": "high"
+    },
+    {
+      "name": "Gemini 3.1 Pro",
+      "api_id": null,
+      "effort": "high"
+    },
+    {
+      "name": "DeepSeek-V4-Pro thinking",
+      "api_id": null,
+      "effort": "high"
+    }
+  ],
+  "prompts": [
+    "direct",
+    "structured"
+  ],
+  "repeats": 1,
+  "repeats_on": {
+    "P01": 3,
+    "P04": 3,
+    "P07": 3,
+    "P09": 3,
+    "P10": 3
+  },
+  "code_timeout_seconds": 120
+}

@@ -1,0 +1,14 @@
+{
+  "student_places": {
+    "type": "integer",
+    "min": 0,
+    "max": 150,
+    "meaning": "places sold to students"
+  },
+  "former_student_places": {
+    "type": "integer",
+    "min": 0,
+    "max": 60,
+    "meaning": "places sold to former students"
+  }
+}

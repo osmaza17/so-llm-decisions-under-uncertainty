@@ -1,0 +1,20 @@
+id: P05
+title: race checkpoints
+class: chance_constraint
+origin: original
+sense: min
+difficulty: medium
+checks:
+- violation
+promises: separate
+allowed_violation: 0.05
+author: null
+reference_written_by: null
+pitfalls: null
+blind_check:
+  solved_by: null
+  blind_value: null
+  reference_value: null
+reviewed_by: {}
+ai_use: Text, data and metadata drafted with Claude on 2026-12-28. Claude solved private models of this problem
+  to test the data, and they are not kept in the project. The reference must be written by a member without an LLM.

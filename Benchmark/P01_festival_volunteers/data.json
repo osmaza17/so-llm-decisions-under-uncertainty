@@ -1,0 +1,34 @@
+{
+  "posts": [
+    "gates",
+    "bar",
+    "cloakroom",
+    "cleaning"
+  ],
+  "people_needed": {
+    "gates": 14,
+    "bar": 22,
+    "cloakroom": 10,
+    "cleaning": 16
+  },
+  "cost_per_volunteer": {
+    "gates": 21,
+    "bar": 26,
+    "cloakroom": 17,
+    "cleaning": 15
+  },
+  "max_volunteers": 84,
+  "allowed_moves": [
+    [
+      "gates",
+      "cloakroom"
+    ],
+    [
+      "bar",
+      "cleaning"
+    ]
+  ],
+  "agency_cost": 110,
+  "agency_max_people": 14,
+  "cost_per_missing_person": 340
+}

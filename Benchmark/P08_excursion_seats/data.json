@@ -1,0 +1,17 @@
+{
+  "seats": 160,
+  "students": {
+    "price": 45,
+    "most_buyers": 150,
+    "probability_absent": 0.14,
+    "refund_if_absent": 0
+  },
+  "former_students": {
+    "price": 70,
+    "most_buyers": 60,
+    "probability_absent": 0.05,
+    "refund_if_absent": 70
+  },
+  "cost_per_person_left_behind": 130,
+  "lunch_cost": 12
+}
