@@ -1,4 +1,4 @@
-"""Reference of P03. TODO_MEMBER: a member of the group writes solve, evaluate.
+"""Reference of P03. TODO_MEMBER: a member of the group writes solve, evaluate without an LLM.
 
 The interface is in Code/README.md.
 """

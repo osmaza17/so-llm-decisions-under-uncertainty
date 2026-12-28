@@ -18,7 +18,7 @@ They need Python 3.11 or later with `gurobipy`, `numpy`, `scipy`, `pandas` and `
 
 ## How a member writes a reference
 
-1. Read `description.md` and the data of the card, and write the model by hand in `reference.tex`.
+1. Read `description.md` and the data of the card, and write the model by hand in `reference.tex`. The brief forbids a reference written by an LLM.
 2. Write `solve` and `evaluate` in `reference.py`, and `violated` if the stub has it. `Benchmark/EX_GreenCrate/reference.py` is a complete example.
 3. Delete the `TODO_MEMBER` marks and run step 1. Solve integer models with `MIPGap` at `1e-6`.
 4. In `metadata.yaml`, write your full name in `author` and `reference_written_by`, and the traps of the card in `pitfalls`.

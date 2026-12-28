@@ -44,7 +44,7 @@ The minimum variety is this:[^3]
 # THE PROBLEM CARD
 - [ ] The text, of 150 to 500 words, written the way a manager would. It never says «two-stage», «recourse», «scenario» or «chance constraint», because recognising the structure is the job of the LLM.
 - [ ] The data, in CSV or JSON: the scenarios with their probabilities, or a distribution with a sample.
-- [ ] The reference formulation, with its Python code.
+- [ ] The reference formulation, with its Python code. It must be our own: if an LLM writes it, we test the LLM against itself.
 - [ ] The reference results, with their checks.
 - [ ] The metadata: class, origin, author and notes on the difficulty and the pitfalls.[^4]
 
@@ -125,7 +125,7 @@ The agent takes the answer of the LLM, runs its code, checks it and returns the 
 
 
 # THE USE OF AI
-AI assistants may help with the code and the text, and the agent may be built with Codex or Claude Code. Every use of AI is declared.[^14]
+AI assistants may help with the code and the text, and the agent may be built with Codex or Claude Code. The reference formulations are ours, and every use of AI is declared.[^14]
 
 
 # SOURCES
