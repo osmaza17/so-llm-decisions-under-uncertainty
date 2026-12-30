@@ -5,13 +5,16 @@
 \setmonofont{Consolas}[Scale=0.9]
 \usepackage[english]{babel}
 \newcommand{\tFase}{Phase}
-\newcommand{\tHecha}{Finished}
-\newcommand{\tCurso}{In progress}
-\newcommand{\tNada}{Not begun}
+\newcommand{\tHecha}{Result:}
+\newcommand{\tFalta}{Missing:}
+\newcommand{\tEmpezar}{To begin:}
+\newcommand{\tPorque}{Why:}
+\newcommand{\tSuperada}{Superseded}
+\newcommand{\tDescartada}{Dropped}
 \newcommand{\tObjetivo}{Objective:}
 \newcommand{\tFin}{Finished when:}
 \newcommand{\tNecesita}{Needs:}
-\usepackage{microtype,xcolor,booktabs,tabularx,array,float,enumitem,tikz}
+\usepackage{microtype,xcolor,booktabs,tabularx,xltabular,array,float,enumitem,tikz}
 \usetikzlibrary{arrows.meta,shapes.geometric}
 \usepackage[font=footnotesize,skip=4pt]{caption}
 \usepackage[nobottomtitles*]{titlesec}
@@ -30,10 +33,10 @@
 \makeatletter
 \renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vskip 0.4em{\@date\par}\end{center}\vskip 0.2em}
 \makeatother
-\newcommand{\chip}[4]{\tikz[baseline=(c.base)]\node[draw=azul!70,fill=#1,text=#2,rounded corners=2pt,inner xsep=0pt,inner ysep=0.4pt,text width=1.95cm,align=center,font=\footnotesize#4](c){#3\strut};}
-\newcommand{\F}{\chip{azul}{white}{\tHecha}{\bfseries}}
-\newcommand{\I}{\chip{azul!22}{black}{\tCurso}{}}
-\newcommand{\N}{\chip{white}{black}{\tNada}{}}
+\newcommand{\avance}[1]{\begin{tikzpicture}[baseline=0.4pt]\fill[azul!14] (0,0) rectangle (1.4,0.2);\ifnum#1>0 \fill[azul] (0,0) rectangle (0.014*#1,0.2);\fi\node[anchor=base east,inner sep=0pt,font=\footnotesize] at (2.45,0.015) {#1\,\%};\end{tikzpicture}}
+\newcommand{\gris}[1]{\tikz[baseline=(c.base)]\node[fill=black!14,text=black!65,inner xsep=0pt,inner ysep=0pt,text width=2.45cm,align=center,font=\footnotesize](c){#1\strut};}
+\newcommand{\superada}{\gris{\tSuperada}}
+\newcommand{\descartada}{\gris{\tDescartada}}
 \newcommand{\gh}{0.45}
 \newcommand{\gd}{0.0735}
 \newcommand{\barra}[6]{%
@@ -44,7 +47,11 @@
 \newcommand{\dep}[3]{\fill[gray!60!black] (#2*\gd,-#1*\gh-0.13) circle (0.9pt); \draw[gray!60!black,-{Stealth[length=4.5pt]}] (#2*\gd,-#1*\gh-0.13) -- (#2*\gd,-#3*\gh+0.13);}
 \newcommand{\sigue}[4]{\draw[gray!60!black,-{Stealth[length=4.5pt]}] (#2*\gd,-#1*\gh)-|(#3*\gd,-#4*\gh+0.13);}
 \newcommand{\fase}[3]{\subsection*{\texorpdfstring{\tFase{} #1. #2\hfill{\normalfont#3}}{\tFase{} #1. #2}}\phantomsection\label{f:#1}}
-\newenvironment{subs}{\par\small\tabularx{\linewidth}{@{}L{0.75cm}Y@{\hspace{8pt}}l@{}}\toprule}{\bottomrule\endtabularx\par}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{0pt}
+\newenvironment{subs}{\par\small\xltabular{\linewidth}{@{}L{0.75cm}Y@{\hspace{8pt}}l@{}}\toprule\endfirsthead\midrule\endhead\midrule\endfoot\bottomrule\endlastfoot}{\endxltabular}
+\newcommand{\linea}[2]{\newline{\footnotesize\textbf{\textcolor{azul}{#1}} #2}}
+\newcommand{\sub}[4]{#1 & #3\linea{\ifnum#2=100 \tHecha\else\ifnum#2=0 \tEmpezar\else\tFalta\fi\fi}{#4} & \avance{#2} \\}
+\newcommand{\subx}[4]{#1 & #3\linea{\tPorque}{#4} & #2 \\}
 \newcommand{\objetivo}[1]{\textbf{\tObjetivo} #1\par}
 \newcommand{\fin}[1]{\textbf{\textcolor{azul}{\tFin}} #1\par}
 \newcommand{\necesita}[1]{\textbf{\textcolor{azul}{\tNecesita}} #1\par}
@@ -52,31 +59,31 @@
 \newcommand{\prop}{\textsuperscript{P}}
 
 \title{SO mini-challenge: project roadmap}
-\date{Status on 29 December 2026.}
+\date{Status on 30 December 2026.}
 
 \begin{document}
 \maketitle
 \begin{table}[H]
 \centering\footnotesize
 \renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}r@{\hspace{6pt}}L{4.4cm}Yl@{\hspace{8pt}}L{2.3cm}@{}}
+\begin{tabularx}{\linewidth}{@{}r@{\hspace{6pt}}L{3.6cm}Yl@{\hspace{8pt}}L{4.4cm}@{}}
 \toprule
- & \tFase & What it gives & State & Needs \\
+ & \tFase & What it gives & Progress & Where it stands \\
 \midrule
-\fila{1}{The ground rules}{A shared reading of the brief, and an author for each problem}{\I}{Yiping Fang}
-\fila{2}{The problem cards}{At least 10 problems with their data and their reference model}{\I}{1}
-\fila{3}{The check of the references}{References that the whole group trusts}{\I}{2}
-\fila{4}{The protocol and the freeze}{Prompts, metrics and scoring script, fixed before the first run}{\I}{3, Yiping Fang}
-\fila{5}{The benchmark package}{The first delivery: one folder for each problem}{\I}{3, 4}
-\fila{6}{The runs with the LLMs}{Every prompt and every raw answer, in one log}{\I}{4}
-\fila{7}{The scores and the errors}{How often each LLM fails, and why}{\N}{6}
-\fila{8}{The agent (bonus)}{A loop that finds or repairs the errors}{\I}{7, another group}
-\fila{9}{The report and the final delivery}{A report of 10 pages at most, with the log and the scores}{\I}{7}
+\fila{1}{The ground rules}{A shared reading of the brief, and an author for each problem}{\avance{40}}{Missing: shares, answers from Yiping Fang, starter kit.}
+\fila{2}{The problem cards}{At least 10 problems with their data and their reference model}{\avance{35}}{Ten drafts. No reference or approval yet.}
+\fila{3}{The check of the references}{References that the whole group trusts}{\avance{20}}{Script ready. No reference to check yet.}
+\fila{4}{The protocol and the freeze}{Prompts, metrics and scoring script, fixed before the first run}{\avance{75}}{Drafted. Missing: approval and the freeze.}
+\fila{5}{The benchmark package}{The first delivery: one folder for each problem}{\avance{35}}{Folders and script ready. References missing.}
+\fila{6}{The runs with the LLMs}{Every prompt and every raw answer, in one log}{\avance{15}}{Runner ready. No LLM asked yet.}
+\fila{7}{The scores and the errors}{How often each LLM fails, and why}{\avance{0}}{Needs the answers of phase 6.}
+\fila{8}{The agent (bonus)}{A loop that finds or repairs the errors}{\avance{15}}{Design ready. Building it is not decided.}
+\fila{9}{The report and the final delivery}{A report of 10 pages at most, with the log and the scores}{\avance{15}}{First version of the report, without results.}
 \bottomrule
 \end{tabularx}
 \end{table}
 \vspace{-0.9em}
-{\footnotesize The mark \prop{} is a proposal that the group has not agreed on yet.\par}
+{\footnotesize The percentages between 0 and 100 are estimates. The mark \prop{} is a proposal that the group has not agreed on yet.\par}
 
 \vspace{-0.4em}
 \begin{figure}[H]
@@ -88,16 +95,16 @@
   \draw[azul!60] (0,0)--(90*\gd,0);
   \foreach \x/\c/\w in {50/white/20,61/white/31,89/white/28}
     {\draw[azul!60,densely dotted] (\x*\gd,0)--(\x*\gd,-9.6*\gh); \node[diamond,draw=azul,fill=\c,inner sep=1.7pt] at (\x*\gd,0) {}; \node[font=\scriptsize,inner sep=1pt] at (\x*\gd,0.27) {\w};}
-  \draw[importante,thick] (27*\gd,0)--(27*\gd,-9.6*\gh); \node[font=\scriptsize,text=importante,inner sep=1pt] at (27*\gd,0.27) {today};
-  \barra{1}{16}{27}{36}{azul!22}{The ground rules}
-  \barra{2}{22}{27}{44}{azul!22}{The problem cards}
-  \barra{3}{26}{27}{47}{azul!22}{The check of the references}
-  \barra{4}{26}{27}{49}{azul!22}{The protocol, the freeze}
-  \barra{5}{26}{27}{60}{azul!22}{The benchmark package}
-  \barra{6}{26}{27}{60}{azul!22}{The runs with the LLMs}
+  \draw[importante,thick] (29*\gd,0)--(29*\gd,-9.6*\gh); \node[font=\scriptsize,text=importante,inner sep=1pt] at (29*\gd,0.27) {today};
+  \barra{1}{16}{29}{36}{azul!22}{The ground rules}
+  \barra{2}{22}{29}{44}{azul!22}{The problem cards}
+  \barra{3}{26}{29}{47}{azul!22}{The check of the references}
+  \barra{4}{26}{29}{49}{azul!22}{The protocol, the freeze}
+  \barra{5}{26}{29}{60}{azul!22}{The benchmark package}
+  \barra{6}{26}{29}{60}{azul!22}{The runs with the LLMs}
   \barra{7}{67}{67}{77}{white}{The scores, the errors}
-  {\colorlet{azul}{naranja}\barra{8}{26}{27}{85}{azul!22}{The agent (optional)}}
-  \barra{9}{26}{27}{88}{azul!22}{The report, the delivery}
+  {\colorlet{azul}{naranja}\barra{8}{26}{29}{85}{azul!22}{The agent (optional)}}
+  \barra{9}{26}{29}{88}{azul!22}{The report, the delivery}
   \dep{1}{32}{2}
   \dep{2}{40}{3}
   \dep{3}{46}{4}
@@ -122,119 +129,120 @@ The agent (8) is a bonus. Its design exists, and its construction starts only wh
 \clearpage
 \section*{The phases}
 
-\fase{1}{The ground rules}{\I}
+\fase{1}{The ground rules}{\avance{40}}
 \objetivo{to know what the brief asks, and to share the work.}
 \begin{subs}
-1.1 & The brief, read and explained in a note with its sources & \F \\
-1.2 & The group: Óscar, Mohammed Yassine Bihi and Pierre Simon & \F \\
-1.3 & The share of the problems: 3 or 4 for each member, by class & \N \\
-1.4 & The answers of Yiping Fang to the open questions of the last section & \N \\
-1.5 & The starter kit: an example card, a scoring script, the structured prompt and the scoring sheet. The brief promises it, and the course had not published it at our last check & \N \\
+\sub{1.1}{100}{The brief, read and explained in a note with its sources}{Finished on 23 December. The note explains the brief and cites its pages.}
+\sub{1.2}{100}{The group: Óscar, Mohammed Yassine Bihi and Pierre Simon}{The group is formed. No sign-up was found on Edunao or in the brief.}
+\sub{1.3}{0}{The share of the problems: 3 or 4 for each member, by class}{A group meeting on the ten drafts. One member has to take four.}
+\sub{1.4}{0}{The answers of Yiping Fang to the open questions of the last section}{The questions sent to Yiping Fang.}
+\sub{1.5}{0}{The starter kit: an example card, a scoring script, the structured prompt and the scoring sheet. The brief promises it}{The course to publish it. Not on Edunao or Nextcloud on 23 December.}
 \end{subs}
 \fin{each problem has an author and a class, and the answers of Yiping Fang are in our notes.}
 \necesita{the kit and the answers of Yiping Fang. Phase 2 can start without them.}
 
-\fase{2}{The problem cards}{\I}
+\fase{2}{The problem cards}{\avance{35}}
 \objetivo{to write at least 10 problems the way a manager tells them, each with a reference model of our own.}
 
 A card has six pieces: the text, the data, the reference formulation, its Python code, the results and the metadata.
 \begin{subs}
-2.1 & The choice of the situations. The ten cover the minimum of each class, and the group has not approved them & \I \\
-2.2 & One complete card for each member, reviewed together before the others are finished\prop{} & \N \\
-2.3 & Two-stage problems with recourse: P01, P02 and P03. Text and data drafted, reference missing & \I \\
-2.4 & Problems with chance constraints: P04 and P05. Text and data drafted, reference missing & \I \\
-2.5 & Problems with aversion to risk: P06 and P07. Text and data drafted, reference missing & \I \\
-2.6 & Free problems: P08 (static), P09 (multistage) and P10 (robust). Text and data drafted, reference missing & \I \\
+\sub{2.1}{60}{The choice of the situations. The ten cover the minimum of each class}{The approval of the group.}
+\sub{2.2}{0}{One complete card for each member, reviewed together before the others are finished\prop{}}{The share of 1.3. No member has finished a card.}
+\sub{2.3}{40}{Two-stage problems with recourse: P01, P02 and P03}{The reference, its code, its results, an author, and the story rewritten by a member. Text and data are drafted.}
+\sub{2.4}{40}{Problems with chance constraints: P04 and P05}{The reference, its code, its results, an author, and the story rewritten by a member. Text and data are drafted.}
+\sub{2.5}{40}{Problems with aversion to risk: P06 and P07}{The reference, its code, its results, an author, and the story rewritten by a member. Text and data are drafted.}
+\sub{2.6}{40}{Free problems: P08 (static), P09 (multistage) and P10 (robust)}{The reference, its code, its results, an author, and the story rewritten by a member. Text and data are drafted.}
 \end{subs}
 \fin{there are at least 10 complete cards. At most 3 adapt a textbook example, and no text says ``two-stage'', ``recourse'', ``scenario'' or ``chance constraint''.}
 \necesita{the share of 1.3. \imp{The reference formulations are ours: an LLM must not write them.}}
 
-\fase{3}{The check of the references}{\I}
+\fase{3}{The check of the references}{\avance{20}}
 \objetivo{to be sure that each reference is right, because a wrong one invalidates every score computed against it.}
 \begin{subs}
-3.1 & Two-stage: the values WS, RP and EEV are in the right order. The card gives EVPI and VSS & \N \\
-3.2 & Chance constraints: the violation respects the allowed level, on a new sample in P05 and P10 and on the 400 nights of the card in P04 & \N \\
-3.3 & Risk: with a risk weight of 0, the model gives the risk-neutral solution & \N \\
-3.4 & Free problems: one check chosen for each problem, because the brief gives none for this class\prop{} & \N \\
-3.5 & Another member models each card from its text alone, without seeing the reference, and the two values agree. The scripts refuse a card without it\prop{} & \N \\
-3.6 & The whole group reviews every card, and reads each sentence of the text against the reference & \N \\
-3.7 & The script that makes the checks 3.1 to 3.4, tested on GreenCrate and with invented numbers. It cannot find a wrong model, so 3.5 and 3.6 are compulsory & \F \\
+\sub{3.1}{0}{Two-stage: the values WS, RP and EEV are in the right order. The card gives EVPI and VSS}{The references of P01, P02 and P03.}
+\sub{3.2}{0}{Chance constraints: the violation respects the allowed level, on a new sample in P05 and P10 and on the 400 nights of the card in P04}{The references of P04, P05 and P10.}
+\sub{3.3}{0}{Risk: with a risk weight of 0, the model gives the risk-neutral solution}{The references of P06 and P07.}
+\sub{3.4}{30}{Free problems: one check chosen for each problem, because the brief gives none for this class\prop{}}{The approval of the group, the references, and the check run on P08, P09 and P10. The metadata of each problem already names its check.}
+\sub{3.5}{0}{Another member models each card from its text alone, without seeing the reference, and the two values agree. The scripts refuse a card without it\prop{}}{The references, and a second member for each card.}
+\sub{3.6}{0}{The whole group reviews every card, and reads each sentence of the text against the reference}{The references of phase 2.}
+\sub{3.7}{100}{The script that makes the checks 3.1 to 3.4, tested on GreenCrate and with invented numbers. It cannot find a wrong model, so 3.5 and 3.6 are compulsory}{Finished on 28 December. It has not run on P01 to P10.}
 \end{subs}
 \fin{every card passes the check of its class, and the three members have approved it.}
 \necesita{the cards of phase 2. Each card can be checked as soon as it is written.}
 
-\fase{4}{The protocol and the freeze}{\I}
+\fase{4}{The protocol and the freeze}{\avance{75}}
 \objetivo{to decide how we ask and how we score, before we see any answer.}
 \begin{subs}
-4.1 & The two prompts: the direct one and the structured one. Drafted, not approved by the group & \I \\
-4.2 & The form of the answer: the formulation, code that runs, and the first-stage decision in JSON. Drafted, not approved & \I \\
-4.3 & The scoring script: if the code runs, the objective gap and the regret of the decision. Written and tested on GreenCrate & \F \\
-4.4 & The structural score: a checklist with partial credit. Drafted, not approved & \I \\
-4.5 & The error codes: E1 to E11 of the brief, two of our own, and one rule to assign each. Drafted, not approved & \I \\
-4.6 & A trial of the script on the example of the brief, GreenCrate, with errors that we put in ourselves and no LLM & \F \\
-4.7 & \textbf{The freeze} of the problems, the prompts and the metrics & \N \\
+\sub{4.1}{80}{The two prompts: the direct one and the structured one}{The approval of the group. They are drafted.}
+\sub{4.2}{80}{The form of the answer: the formulation, code that runs, and the first-stage decision in JSON}{The approval of the group. It is drafted.}
+\sub{4.3}{100}{The scoring script: if the code runs, the objective gap and the regret of the decision. Written and tested on GreenCrate}{Finished on 28 December. It gives the gap and the regret of each answer.}
+\sub{4.4}{80}{The structural score: a checklist with partial credit}{The approval of the group. It is drafted.}
+\sub{4.5}{80}{The error codes: E1 to E11 of the brief, two of our own, and one rule to assign each}{The approval of the group. They are drafted.}
+\sub{4.6}{100}{A trial of the script on the example of the brief, GreenCrate, with errors that we put in ourselves and no LLM}{Finished on 28 December. The mean-demand error shows a 7.66\% gap; wrong probabilities pass as a match.}
+\sub{4.7}{0}{\textbf{The freeze} of the problems, the prompts and the metrics}{Phase 3, the approval of the protocol and the exact identifiers of the three LLMs.}
 \end{subs}
 \fin{one saved version holds the problems, the prompts and the metrics, and later corrections have a date and a reason.}
 \necesita{phase 3 complete. If the kit (1.5) arrives, we compare its script with ours.}
 
-\fase{5}{The benchmark package}{\I}
+\fase{5}{The benchmark package}{\avance{35}}
 \objetivo{to deliver the problems in the form that the brief asks.}
 \begin{subs}
-5.1 & One folder for each problem, with \texttt{description.md}, the data, \texttt{reference.tex}, \texttt{reference.py}, \texttt{results.json} and \texttt{metadata.yaml}. The folders exist, and the references and their results are missing & \I \\
-5.2 & Each \texttt{reference.py} gives the same results on the computer of another member\prop{} & \N \\
-5.3 & \textbf{The first delivery}: one zip with the names of the members, in the Nextcloud folder & \N \\
-5.4 & The script that builds the zip, and refuses while something is missing & \F \\
+\sub{5.1}{40}{One folder for each problem, with \texttt{description.md}, the data, \texttt{reference.tex}, \texttt{reference.py}, \texttt{results.json} and \texttt{metadata.yaml}}{The references, their results and the authors. The folders exist.}
+\sub{5.2}{0}{Each \texttt{reference.py} gives the same results on the computer of another member\prop{}}{The reference code of the ten problems.}
+\sub{5.3}{0}{\textbf{The first delivery}: one zip with the names of the members, in the Nextcloud folder}{The ten verified and frozen cards.}
+\sub{5.4}{100}{The script that builds the zip, and refuses while something is missing}{Finished on 28 December. It lists what is missing.}
 \end{subs}
 \fin{the zip is in the Nextcloud folder.}
 \necesita{the frozen problems of 4.7.}
 
-\fase{6}{The runs with the LLMs}{\I}
+\fase{6}{The runs with the LLMs}{\avance{15}}
 \objetivo{to ask every LLM the same thing in the same way, and to keep every answer.}
 \begin{subs}
-6.1 & Access to GPT-6, Gemini 3.1 Pro and DeepSeek-V4-Pro with thinking & \N \\
-6.2 & A clean session for each run, with no history and no access to our reference\prop{} & \N \\
-6.3 & Every combination once: 10 problems, 3 LLMs and 2 prompts are 60 runs & \N \\
-6.4 & Three repeats on at least 5 problems. With all the LLMs and prompts, they add 60 runs & \N \\
-6.5 & The log: each prompt and each raw answer, with the name of the LLM and the date & \N \\
-6.6 & The script that prepares and sends the runs. Tested with a fake server, never with a real LLM & \F \\
+\sub{6.1}{0}{Access to GPT-6, Gemini 3.1 Pro and DeepSeek-V4-Pro with thinking}{An account or an API key for each of the three LLMs.}
+\sub{6.2}{0}{A clean session for each run, with no history and no access to our reference\prop{}}{The freeze of 4.7.}
+\sub{6.3}{0}{Every combination once: 10 problems, 3 LLMs and 2 prompts are 60 runs}{The freeze and the access of 6.1.}
+\sub{6.4}{0}{Three repeats on at least 5 problems. With all the LLMs and prompts, they add 60 runs}{The freeze and the access of 6.1.}
+\sub{6.5}{0}{The log: each prompt and each raw answer, with the name of the LLM and the date}{The first run.}
+\sub{6.6}{100}{The script that prepares and sends the runs. Tested only with a fake server}{Finished on 28 December. A real send needs the model identifiers and a key.}
 \end{subs}
 \fin{every planned run has its raw answer in the log.}
 \necesita{the freeze of 4.7. A free chat is enough, and an API is optional.}
 
-\fase{7}{The scores and the errors}{\N}
+\fase{7}{The scores and the errors}{\avance{0}}
 \objetivo{to measure the answers by running them, and to explain why they fail.}
 \begin{subs}
-7.1 & The code of each answer executed, with its gap and its regret & \N \\
-7.2 & The structural score and the error codes of each answer & \N \\
-7.3 & The scoring sheet, with one row for each run & \N \\
-7.4 & The frequency of each error code, by LLM and by prompt & \N \\
-7.5 & The results separated by origin: our own problems and textbook examples & \N \\
-7.6 & Two or three failures in depth: what is wrong, why, and its cost in regret & \N \\
+\sub{7.1}{0}{The code of each answer executed, with its gap and its regret}{The raw answers of phase 6. The script exists.}
+\sub{7.2}{0}{The structural score and the error codes of each answer}{The answers, and two members to score them.}
+\sub{7.3}{0}{The scoring sheet, with one row for each run}{The runs. The script writes it.}
+\sub{7.4}{0}{The frequency of each error code, by LLM and by prompt}{The error codes of 7.2.}
+\sub{7.5}{0}{The results separated by origin: our own problems and textbook examples}{The scores of every run.}
+\sub{7.6}{0}{Two or three failures in depth: what is wrong, why, and its cost in regret}{The error codes and the regret of each run.}
 \end{subs}
+\enlargethispage{3\baselineskip}
 \fin{every run has a complete row in the sheet, and the tables of 7.4 and 7.5 come from it.}
 \necesita{the runs of phase 6.}
 
-\fase{8}{The agent (bonus)}{\I}
+\fase{8}{The agent (bonus)}{\avance{15}}
 \objetivo{to find or repair the errors of the LLMs. The project can end without this phase.}
 \begin{subs}
-8.1 & The decision to build it or not, once the scores of phase 7 exist & \N \\
-8.2 & The loop: the code of the LLM runs, our checks look for errors, and the LLM corrects & \N \\
-8.3 & A measured improvement on our own problems (3 points) & \N \\
-8.4 & A measured improvement on the problems of another group (4 points) & \N \\
-8.5 & A clear improvement on those problems and on unseen ones, with a demo (5 points) & \N \\
-8.6 & The design: plain Python with a repair loop of at most three rounds\prop{} & \F \\
+\sub{8.1}{0}{The decision to build it or not, once the scores of phase 7 exist}{The scores of phase 7.}
+\sub{8.2}{0}{The loop: the code of the LLM runs, our checks look for errors, and the LLM corrects}{The decision of 8.1.}
+\sub{8.3}{0}{A measured improvement on our own problems (3 points)}{The loop of 8.2 and the scores without it.}
+\sub{8.4}{0}{A measured improvement on the problems of another group (4 points)}{A group that shares its problems.}
+\sub{8.5}{0}{A clear improvement on those problems and on unseen ones, with a demo (5 points)}{The result of 8.4, unseen problems and a demo.}
+\sub{8.6}{100}{The design: plain Python with a repair loop of at most three rounds\prop{}}{Finished on 28 December. Three designs were compared; the repair loop is the one recommended.}
 \end{subs}
 \fin{the results with the agent and without it are in one table.}
 \necesita{the error codes of 7.4 and, for 8.4 and 8.5, the problems of another group.}
 
-\fase{9}{The report and the final delivery}{\I}
+\fase{9}{The report and the final delivery}{\avance{15}}
 \objetivo{to explain what we did and what we found, and to deliver everything.}
 \begin{subs}
-9.1 & The report, of 10 pages at most. A first version explains the design, without results & \I \\
-9.2 & The contribution of each member, and the appendix & \N \\
-9.3 & The declaration of the use of AI, which the brief asks for & \N \\
-9.4 & \textbf{The final delivery}: the log, the scoring sheet and the report, in the Nextcloud folder & \N \\
-9.5 & The presentation. The grading includes it, and the brief gives no defence & \N \\
+\sub{9.1}{40}{The report, of 10 pages at most}{The results, the failures in depth and the reading of the three papers. The first version explains the design.}
+\sub{9.2}{30}{The contribution of each member, and the appendix}{The contribution of each member. The appendix has a first version.}
+\sub{9.3}{0}{The declaration of the use of AI, which the brief asks for}{Each member to say which tools were used, and for what.}
+\sub{9.4}{0}{\textbf{The final delivery}: the log, the scoring sheet and the report, in the Nextcloud folder}{The log, the scores and the finished report.}
+\sub{9.5}{0}{The presentation. The grading includes it, and the brief gives no defence}{The answer of Yiping Fang on a defence and its date.}
 \end{subs}
 \fin{the three pieces of 9.4 are in the Nextcloud folder, and the presentation is done if there is one.}
 \necesita{phase 7, and phase 8 if we build the agent.}
